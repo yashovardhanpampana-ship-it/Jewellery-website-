@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURELIA — Elegance, Crafted to Last | Luxury Jewellery</title>
+    <meta
+      name="description"
+      content="Elegance, Crafted to Last. Discover AURELIA's curated diamond, 22k gold heritage, and pearl jewellery collections. Demo experience by ClientXmate."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf8f4;
+        color: #1f1916;
+        overflow-x: hidden;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      .luxury-btn {
+        transition:
+          transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+          color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .luxury-btn:hover {
+        transform: translateY(-1px);
+      }
+      .luxury-btn:active {
+        transform: translateY(0) scale(0.985);
+      }
+      .luxury-card {
+        transition:
+          transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .luxury-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 38px -20px rgba(31, 25, 22, 0.22);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+          transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .luxury-btn,
+        .luxury-card,
+        .reveal {
+          transition: none !important;
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans antialiased selection:bg-[#C29B57] selection:text-[#FAF8F4]">
+    <!-- 1. PREMIUM NAVIGATION -->
+    <header
+      id="navbar"
+      class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-gradient-to-b from-[#17120F]/70 to-transparent text-[#FAF8F4]"
+    >
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-16 md:h-20 flex items-center justify-between gap-8">
+        <a
+          href="#home"
+          class="font-serif text-2xl md:text-[28px] font-semibold tracking-[0.22em] whitespace-nowrap shrink-0"
+        >
+          AURELIA
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8 text-[13px] tracking-[0.06em] font-medium">
+          <a href="#home" class="nav-link py-1 whitespace-nowrap hover:opacity-80">Home</a>
+          <a href="#collections" class="nav-link py-1 whitespace-nowrap hover:opacity-80">Collections</a>
+          <button type="button" onclick="navigateCategory('Rings')" class="nav-link py-1 whitespace-nowrap hover:opacity-80 cursor-pointer">Rings</button>
+          <button type="button" onclick="navigateCategory('Necklaces')" class="nav-link py-1 whitespace-nowrap hover:opacity-80 cursor-pointer">Necklaces</button>
+          <button type="button" onclick="navigateCategory('Earrings')" class="nav-link py-1 whitespace-nowrap hover:opacity-80 cursor-pointer">Earrings</button>
+          <a href="#about" class="nav-link py-1 whitespace-nowrap hover:opacity-80">About Us</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="openSearchModal()"
+            aria-label="Search catalog"
+            class="w-10 h-10 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onclick="openWishlistDrawer()"
+            aria-label="Open wishlist"
+            class="relative w-10 h-10 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            <span
+              id="wishlist-count-badge"
+              class="hidden absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 items-center justify-center text-[10px] font-semibold tabular-nums bg-[#C29B57] text-[#FAF8F4] rounded-full"
+            >0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openBagDrawer()"
+            aria-label="Open shopping bag"
+            class="relative w-10 h-10 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span
+              id="bag-count-badge"
+              class="hidden absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 items-center justify-center text-[10px] font-semibold tabular-nums bg-[#C29B57] text-[#FAF8F4] rounded-full"
+            >0</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="Toggle navigation menu"
+            class="lg:hidden w-10 h-10 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            <span class="relative w-[18px] h-[14px] flex flex-col justify-between">
+              <span id="bar-1" class="block h-[1.5px] w-full bg-current origin-center transition-transform duration-200"></span>
+              <span id="bar-2" class="block h-[1.5px] w-full bg-current transition-opacity duration-200"></span>
+              <span id="bar-3" class="block h-[1.5px] w-full bg-current origin-center transition-transform duration-200"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-[#FAF8F4] text-[#1F1916] border-b border-[#E3DBCD] px-6 py-5 shadow-lg">
+        <nav class="flex flex-col divide-y divide-[#E3DBCD] text-base font-medium">
+          <a href="#home" onclick="toggleMobileMenu()" class="py-3.5">Home</a>
+          <a href="#collections" onclick="toggleMobileMenu()" class="py-3.5">Collections</a>
+          <button type="button" onclick="navigateCategory('Rings'); toggleMobileMenu();" class="py-3.5 text-left">Rings</button>
+          <button type="button" onclick="navigateCategory('Necklaces'); toggleMobileMenu();" class="py-3.5 text-left">Necklaces</button>
+          <button type="button" onclick="navigateCategory('Earrings'); toggleMobileMenu();" class="py-3.5 text-left">Earrings</button>
+          <a href="#about" onclick="toggleMobileMenu()" class="py-3.5">About Us</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. IMMERSIVE HERO SECTION -->
+      <section
+        id="home"
+        class="relative min-h-[88svh] lg:min-h-[92svh] max-h-[960px] w-full overflow-hidden bg-[#1F1916] flex items-end md:items-center"
+      >
+        <div class="absolute inset-0">
+          <img
+            src="./src/assets/images/hero_aurelia_campaign_1796635584120.jpg"
+            alt="AURELIA 18k champagne gold and diamond signature pendant necklace"
+            class="w-full h-full object-cover object-center scale-105"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#17120F]/90 via-[#17120F]/55 to-[#17120F]/20"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#17120F]/80 via-transparent to-[#17120F]/35"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pt-28 pb-16 md:py-24">
+          <div class="max-w-2xl">
+            <p class="text-xs sm:text-[13px] tracking-[0.22em] uppercase text-[#E4C78E] mb-5 font-medium">
+              Elegance, Crafted to Last.
+            </p>
+            <h1 class="font-serif text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.04] font-normal text-[#FAF8F4] tracking-[-0.01em] mb-6">
+              A Legacy of Elegance.
+            </h1>
+            <p class="text-base sm:text-lg leading-relaxed text-[#EBE4D6] max-w-lg mb-9">
+              Discover jewellery that makes every moment unforgettable. Fine diamonds, sculpted 22k heritage gold, and luminous South Sea pearls conceived for generations.
+            </p>
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#collections"
+                class="luxury-btn inline-flex items-center gap-3 px-7 py-3.5 bg-[#FAF8F4] text-[#1F1916] hover:bg-[#E8DFCE] text-sm font-medium tracking-[0.06em]"
+              >
+                <span>Explore Collection</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#about"
+                class="luxury-btn inline-flex items-center gap-2 px-7 py-3.5 border border-[#FAF8F4]/45 text-[#FAF8F4] hover:bg-[#FAF8F4]/10 hover:border-[#FAF8F4] text-sm font-medium tracking-[0.06em]"
+              >
+                Discover Our Story
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED COLLECTIONS -->
+      <section id="collections" class="py-20 md:py-28 bg-[#FAF8F4] border-b border-[#E3DBCD]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+            <div class="max-w-xl">
+              <p class="text-xs tracking-[0.2em] uppercase text-[#9E7A38] font-medium mb-3">Curated Houses</p>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#1F1916]">
+                Signature Collections
+              </h2>
+            </div>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-[#5C524B] max-w-md">
+              Four distinct expressions of craft—from ceremonial 22k gold filigree to luminous solitaire brilliants designed for everyday poise.
+            </p>
+          </div>
+
+          <div id="collections-grid" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7"></div>
+        </div>
+      </section>
+
+      <!-- 4. BESTSELLERS -->
+      <section id="bestsellers" class="py-20 md:py-28 bg-[#F3EFE7] border-b border-[#E3DBCD]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p class="text-xs tracking-[0.2em] uppercase text-[#9E7A38] font-medium mb-3">Atelier Selection</p>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#1F1916]">
+                Curated Bestsellers
+              </h2>
+            </div>
+            <p class="text-xs sm:text-[13px] text-[#5C524B] max-w-md leading-relaxed">
+              Illustrative demonstration pricing in INR. Each piece reflects fictional AURELIA atelier specifications crafted for preview.
+            </p>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="reveal bg-[#FAF8F4] border border-[#E3DBCD] p-4 sm:p-5 mb-10 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div id="category-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+              <div class="flex items-center gap-3 self-start md:self-auto">
+                <label for="catalog-sort" class="text-xs text-[#5C524B]">Sort by</label>
+                <select
+                  id="catalog-sort"
+                  onchange="setSortOrder(this.value)"
+                  class="bg-[#F3EFE7] border border-[#E3DBCD] text-[#1F1916] text-xs px-3 py-2 focus:outline-none focus:border-[#C29B57]"
+                >
+                  <option value="featured">Featured Order</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-[#E3DBCD] flex flex-wrap items-center justify-between gap-3">
+              <div id="collection-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+              <button
+                id="clear-filters-btn"
+                type="button"
+                onclick="resetFilters()"
+                class="hidden text-xs text-[#9E7A38] hover:text-[#1F1916] font-medium cursor-pointer"
+              >
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8"></div>
+        </div>
+      </section>
+
+      <!-- 5. BRAND STORY -->
+      <section id="about" class="py-20 md:py-28 bg-[#FAF8F4] border-b border-[#E3DBCD]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+            <div class="reveal lg:col-span-6 relative min-h-[340px] sm:min-h-[420px] lg:min-h-[520px] overflow-hidden border border-[#E3DBCD] bg-[#EBE4D6] group">
+              <img
+                src="./src/assets/images/story_atelier_craft_1796635586919.jpg"
+                alt="Master goldsmith setting a diamond in the AURELIA atelier"
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+
+            <div class="reveal lg:col-span-6 flex flex-col justify-center py-2 lg:py-6">
+              <p class="text-xs tracking-[0.2em] uppercase text-[#9E7A38] font-medium mb-4">The House of AURELIA</p>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[46px] leading-[1.1] font-normal text-[#1F1916] mb-6">
+                More Than Jewellery. A Story of Forever.
+              </h2>
+              <div class="space-y-5 text-[15px] sm:text-base leading-[1.75] text-[#5C524B] max-w-xl">
+                <p>
+                  Every AURELIA creation begins as an unhurried pencil sketch—studied for how warm gold rests against the collarbone and how a single facet captures twilight.
+                </p>
+                <p>
+                  Within our fictional atelier heritage, traditional hand-chasing meets quiet contemporary architecture. Rather than ornament for ornament’s sake, each ring, collar, and pendant is sculpted to mark life’s enduring milestones with restraint and grace.
+                </p>
+              </div>
+              <div class="mt-9 pt-8 border-t border-[#E3DBCD] grid grid-cols-2 gap-6 max-w-md">
+                <div>
+                  <p class="font-serif text-2xl sm:text-3xl text-[#1F1916] mb-1">Hand-Finished</p>
+                  <p class="text-xs text-[#5C524B]">Bench-crafted in small batches</p>
+                </div>
+                <div>
+                  <p class="font-serif text-2xl sm:text-3xl text-[#1F1916] mb-1">18k &amp; 22k Gold</p>
+                  <p class="text-xs text-[#5C524B]">Warm champagne &amp; heritage hues</p>
+                </div>
+              </div>
+              <div class="mt-9">
+                <a
+                  href="#craftsmanship"
+                  class="inline-flex items-center gap-2.5 text-xs tracking-[0.14em] uppercase font-medium text-[#1F1916] hover:text-[#9E7A38] transition-colors"
+                >
+                  <span>Explore Our Craftsmanship</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CRAFTSMANSHIP SECTION -->
+      <section id="craftsmanship" class="py-20 md:py-28 bg-[#F3EFE7] border-b border-[#E3DBCD]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="reveal max-w-2xl mb-14 md:mb-16">
+            <p class="text-xs tracking-[0.2em] uppercase text-[#9E7A38] font-medium mb-3">Savoir-Faire</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#1F1916] mb-4">
+              Precision in Every Proportion
+            </h2>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-[#5C524B]">
+              Four foundational principles guide every fictional AURELIA creation, from raw gold alloy to final velvet presentation.
+            </p>
+          </div>
+
+          <div class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E3DBCD]">
+            <div class="bg-[#FAF8F4] border-r border-b border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <p class="font-serif text-xl text-[#9E7A38] tabular-nums mb-5">01.</p>
+                <h3 class="font-serif text-2xl font-medium text-[#1F1916] mb-3">Expert Craftsmanship</h3>
+                <p class="text-sm leading-[1.7] text-[#5C524B]">Every setting is hand-finished under loupe magnification by master artisans balancing traditional goldsmithing with modern precision.</p>
+              </div>
+              <p class="pt-4 border-t border-[#E3DBCD] text-xs text-[#1F1916]/80 font-medium">Hand-forged prongs &amp; seamless undersides</p>
+            </div>
+
+            <div class="bg-[#FAF8F4] border-r border-b border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <p class="font-serif text-xl text-[#9E7A38] tabular-nums mb-5">02.</p>
+                <h3 class="font-serif text-2xl font-medium text-[#1F1916] mb-3">Carefully Selected Materials</h3>
+                <p class="text-sm leading-[1.7] text-[#5C524B]">Each stone is evaluated for harmonious proportion, natural fire, and tonal warmth, paired exclusively with high-purity 18k and 22k gold.</p>
+              </div>
+              <p class="pt-4 border-t border-[#E3DBCD] text-xs text-[#1F1916]/80 font-medium">Curated clarity &amp; matched pearl luster</p>
+            </div>
+
+            <div class="bg-[#FAF8F4] border-r border-b border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <p class="font-serif text-xl text-[#9E7A38] tabular-nums mb-5">03.</p>
+                <h3 class="font-serif text-2xl font-medium text-[#1F1916] mb-3">Timeless Designs</h3>
+                <p class="text-sm leading-[1.7] text-[#5C524B]">Rather than chasing seasonal novelty, our sketchbooks draw upon enduring architectural lines meant to feel resonant decades from now.</p>
+              </div>
+              <p class="pt-4 border-t border-[#E3DBCD] text-xs text-[#1F1916]/80 font-medium">Balanced proportions built to endure</p>
+            </div>
+
+            <div class="bg-[#FAF8F4] border-r border-b border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div>
+                <p class="font-serif text-xl text-[#9E7A38] tabular-nums mb-5">04.</p>
+                <h3 class="font-serif text-2xl font-medium text-[#1F1916] mb-3">Quality Assurance</h3>
+                <p class="text-sm leading-[1.7] text-[#5C524B]">Every finished creation undergoes multi-stage atelier inspection for clasp security, surface smoothness, and balanced weight.</p>
+              </div>
+              <p class="pt-4 border-t border-[#E3DBCD] text-xs text-[#1F1916]/80 font-medium">Multi-point atelier finish review (Demo)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CUSTOMER TESTIMONIALS -->
+      <section id="testimonials" class="py-20 md:py-28 bg-[#FAF8F4] border-b border-[#E3DBCD]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+          <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+            <div>
+              <p class="text-xs tracking-[0.2em] uppercase text-[#9E7A38] font-medium mb-3">Client Reflections</p>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] font-normal text-[#1F1916]">
+                Worn &amp; Remembered
+              </h2>
+            </div>
+            <p class="text-xs text-[#5C524B]">Fictional client impressions presented as illustrative storefront demo content.</p>
+          </div>
+
+          <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+            <blockquote class="luxury-card bg-[#F3EFE7] border border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-8">
+              <div>
+                <p class="font-serif text-3xl leading-none text-[#C29B57] mb-3">“</p>
+                <p class="font-serif text-xl sm:text-[22px] leading-[1.5] text-[#1F1916]">
+                  The proportion of the champagne gold setting feels remarkably understated yet radiant in evening light. Wearing the solitaire feels effortless every single day.
+                </p>
+              </div>
+              <footer class="pt-5 border-t border-[#E3DBCD]">
+                <p class="text-sm font-semibold text-[#1F1916]">Ananya Deshmukh</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C524B]">
+                  <span>Mumbai</span><span>·</span><span>Diamond Solitaire Ring</span><span>·</span><span class="text-[#9E7A38]">Demo Review</span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="luxury-card bg-[#F3EFE7] border border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-8">
+              <div>
+                <p class="font-serif text-3xl leading-none text-[#C29B57] mb-3">“</p>
+                <p class="font-serif text-xl sm:text-[22px] leading-[1.5] text-[#1F1916]">
+                  The filigree detail on the Heritage Necklace carries the warmth of an heirloom without feeling heavy. It became the focal piece of my sister’s wedding celebration.
+                </p>
+              </div>
+              <footer class="pt-5 border-t border-[#E3DBCD]">
+                <p class="text-sm font-semibold text-[#1F1916]">Kavya Subramanian</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C524B]">
+                  <span>Bengaluru</span><span>·</span><span>Heritage Gold Necklace</span><span>·</span><span class="text-[#9E7A38]">Demo Review</span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="luxury-card bg-[#F3EFE7] border border-[#E3DBCD] p-7 sm:p-8 flex flex-col justify-between gap-8">
+              <div>
+                <p class="font-serif text-3xl leading-none text-[#C29B57] mb-3">“</p>
+                <p class="font-serif text-xl sm:text-[22px] leading-[1.5] text-[#1F1916]">
+                  I rarely find pearl earrings with clasps that feel so thoughtfully engineered. The subtle diamond curve catches light without overpowering the natural luster.
+                </p>
+              </div>
+              <footer class="pt-5 border-t border-[#E3DBCD]">
+                <p class="text-sm font-semibold text-[#1F1916]">Meera Rathore</p>
+                <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#5C524B]">
+                  <span>Jaipur</span><span>·</span><span>Pearl Drop Earrings</span><span>·</span><span class="text-[#9E7A38]">Demo Review</span>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. LUXURY EXPERIENCE -->
+      <section class="relative py-24 md:py-32 bg-[#1F1916] text-[#FAF8F4] overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+          <img
+            src="./src/assets/images/hero_aurelia_campaign_1796635584120.jpg"
+            alt="AURELIA signature diamond craftsmanship"
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#17120F]/95 via-[#1F1916]/85 to-[#17120F]/95"></div>
+        <div class="reveal relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <p class="text-xs tracking-[0.22em] uppercase text-[#E4C78E] font-medium mb-4">Private Salon Experience</p>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-[54px] leading-[1.1] font-normal text-[#FAF8F4] mb-6">
+            Make Every Celebration Extraordinary.
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed text-[#E3DBCD] max-w-2xl mx-auto mb-10">
+            From milestone anniversaries to bridal trousseaus, discover curated creations crafted to hold light, memory, and heirloom grace.
+          </p>
+          <button
+            type="button"
+            onclick="selectCollection('Royal Diamonds')"
+            class="luxury-btn inline-flex items-center gap-3 px-8 py-4 bg-[#C29B57] text-[#1F1916] hover:bg-[#D4B06D] text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase cursor-pointer"
+          >
+            <span>Explore Exclusive Designs</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 9. NEWSLETTER -->
+      <section id="newsletter" class="py-20 md:py-24 bg-[#F3EFE7] border-b border-[#E3DBCD]">
+        <div class="reveal max-w-3xl mx-auto px-5 sm:px-8 text-center">
+          <p class="text-xs tracking-[0.2em] uppercase text-[#9E7A38] font-medium mb-3">The Aurelia Journal</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#1F1916] mb-4">
+            Receive Private Collection Previews
+          </h2>
+          <p class="text-sm sm:text-[15px] leading-relaxed text-[#5C524B] max-w-lg mx-auto mb-8">
+            Seasonal lookbooks, atelier essays, and early access to curated capsule showcases. (Interactive demonstration form — no emails are transmitted.)
+          </p>
+
+          <form id="newsletter-form" onsubmit="handleNewsletter(event)" novalidate class="max-w-lg mx-auto">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <label for="newsletter-email" class="sr-only">Email address</label>
+              <input
+                id="newsletter-email"
+                type="email"
+                placeholder="Enter your email address"
+                class="flex-1 px-4 py-3.5 bg-[#FAF8F4] border border-[#D8CEBC] text-sm text-[#1F1916] placeholder:text-[#84786F] focus:outline-none focus:border-[#C29B57]"
+              />
+              <button
+                type="submit"
+                class="luxury-btn px-7 py-3.5 bg-[#1F1916] text-[#FAF8F4] hover:bg-[#352C27] text-xs tracking-[0.14em] uppercase font-medium cursor-pointer"
+              >
+                Subscribe
+              </button>
+            </div>
+            <p id="newsletter-feedback" class="hidden mt-3 text-xs"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-[#1F1916] text-[#E3DBCD] pt-16 pb-12 border-t border-[#322924]">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-[#322924]">
+          <div class="lg:col-span-4 space-y-4">
+            <p class="font-serif text-2xl tracking-[0.22em] text-[#FAF8F4] font-semibold">AURELIA</p>
+            <p class="text-xs tracking-[0.14em] uppercase text-[#C29B57]">Elegance, Crafted to Last.</p>
+            <p class="text-sm leading-relaxed text-[#BFB5A7] max-w-sm">
+              A fictional luxury jewellery house crafted to showcase editorial storytelling, fine diamond curation, and refined digital shopping.
+            </p>
+          </div>
+
+          <div class="lg:col-span-2 space-y-3.5">
+            <h3 class="text-xs tracking-[0.16em] uppercase text-[#FAF8F4] font-medium">Collections</h3>
+            <ul class="space-y-2.5 text-sm text-[#BFB5A7]">
+              <li><button type="button" onclick="selectCollection('Royal Diamonds')" class="hover:text-[#E4C78E] cursor-pointer">Royal Diamonds</button></li>
+              <li><button type="button" onclick="selectCollection('Golden Heritage')" class="hover:text-[#E4C78E] cursor-pointer">Golden Heritage</button></li>
+              <li><button type="button" onclick="selectCollection('Pearl Elegance')" class="hover:text-[#E4C78E] cursor-pointer">Pearl Elegance</button></li>
+              <li><button type="button" onclick="selectCollection('Everyday Luxury')" class="hover:text-[#E4C78E] cursor-pointer">Everyday Luxury</button></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3 space-y-3.5">
+            <h3 class="text-xs tracking-[0.16em] uppercase text-[#FAF8F4] font-medium">Client Experience</h3>
+            <ul class="space-y-2.5 text-sm text-[#BFB5A7]">
+              <li><button type="button" onclick="openSearchModal()" class="hover:text-[#E4C78E] cursor-pointer">Search Catalog</button></li>
+              <li><button type="button" onclick="openWishlistDrawer()" class="hover:text-[#E4C78E] cursor-pointer">Saved Wishlist</button></li>
+              <li><button type="button" onclick="openBagDrawer()" class="hover:text-[#E4C78E] cursor-pointer">Shopping Bag Summary</button></li>
+              <li><a href="#craftsmanship" class="hover:text-[#E4C78E]">Craftsmanship Standards</a></li>
+              <li><a href="#newsletter" class="hover:text-[#E4C78E]">Newsletter Dispatch</a></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-3 space-y-3.5">
+            <h3 class="text-xs tracking-[0.16em] uppercase text-[#FAF8F4] font-medium">Atelier Showcase (Demo)</h3>
+            <ul class="space-y-3 text-sm text-[#BFB5A7]">
+              <li>14 Heritage Arcade, Kala Ghoda, Mumbai (Illustrative Demo Address)</li>
+              <li class="tabular-nums">+91 22 0000 1840 (Demo)</li>
+              <li>concierge@aurelia-demo.example</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#A59A8B]">
+          <div class="space-y-1">
+            <p>© 2026 AURELIA Demo Storefront · Fictional brand &amp; illustrative INR pricing. No real transactions processed.</p>
+            <p class="text-[#C29B57]">Demo Experience by ClientXmate</p>
+          </div>
+          <button
+            type="button"
+            onclick="openClientXmateModal()"
+            class="text-xs text-[#E3DBCD] hover:text-[#E4C78E] border-b border-[#4E4038] hover:border-[#E4C78E] pb-0.5 cursor-pointer"
+          >
+            Want a website like this for your jewellery business? Contact ClientXmate. ↗
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating ClientXmate Badge -->
+    <button
+      type="button"
+      onclick="openClientXmateModal()"
+      class="luxury-btn fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 px-3.5 py-2 bg-[#1F1916]/92 text-[#FAF8F4] border border-[#C29B57]/45 backdrop-blur-md text-[11px] tracking-[0.06em] shadow-lg hover:border-[#C29B57] cursor-pointer"
+    >
+      <span class="text-[#C29B57]">✦</span>
+      <span>Website by ClientXmate</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="hidden fixed bottom-16 right-4 z-40 items-center gap-3 px-4 py-3 bg-[#1F1916] text-[#FAF8F4] border border-[#C29B57] shadow-xl text-xs"
+    >
+      <span id="toast-text"></span>
+      <button type="button" onclick="openBagDrawer()" class="text-[#E4C78E] underline font-medium cursor-pointer">View Bag</button>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" onclick="closeSearchModal()" class="hidden fixed inset-0 z-50 items-start justify-center bg-[#17120F]/70 backdrop-blur-sm p-4 sm:p-6 md:pt-16 overflow-y-auto">
+      <div onclick="event.stopPropagation()" class="w-full max-w-3xl bg-[#FAF8F4] border border-[#E3DBCD] shadow-2xl overflow-hidden">
+        <div class="p-5 sm:p-6 border-b border-[#E3DBCD] flex items-center gap-3">
+          <input
+            id="search-input"
+            type="search"
+            oninput="renderSearchResults(this.value)"
+            placeholder="Search rings, 22k gold, pearls, Royal Diamonds..."
+            class="flex-1 bg-transparent text-base text-[#1F1916] placeholder:text-[#84786F] focus:outline-none"
+          />
+          <button type="button" onclick="closeSearchModal()" class="px-3 py-1.5 text-sm text-[#1F1916] hover:bg-[#F3EFE7] cursor-pointer">Close ✕</button>
+        </div>
+        <div id="search-results" class="p-5 sm:p-6 max-h-[60vh] overflow-y-auto divide-y divide-[#E3DBCD]"></div>
+      </div>
+    </div>
+
+    <!-- Quick View Modal -->
+    <div id="quickview-modal" onclick="closeQuickView()" class="hidden fixed inset-0 z-50 items-center justify-center bg-[#17120F]/75 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto">
+      <div id="quickview-body" onclick="event.stopPropagation()" class="w-full max-w-4xl bg-[#FAF8F4] border border-[#E3DBCD] shadow-2xl grid grid-cols-1 md:grid-cols-12 overflow-hidden my-auto"></div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div id="wishlist-drawer" onclick="closeWishlistDrawer()" class="hidden fixed inset-0 z-50 justify-end bg-[#17120F]/65 backdrop-blur-xs">
+      <aside onclick="event.stopPropagation()" class="w-full max-w-md bg-[#FAF8F4] h-full border-l border-[#E3DBCD] flex flex-col justify-between shadow-2xl">
+        <div class="px-6 py-5 border-b border-[#E3DBCD] flex items-center justify-between">
+          <h2 class="font-serif text-2xl text-[#1F1916]">Saved Wishlist</h2>
+          <button type="button" onclick="closeWishlistDrawer()" class="px-2 py-1 text-lg cursor-pointer">✕</button>
+        </div>
+        <div id="wishlist-body" class="flex-1 overflow-y-auto px-6 py-5"></div>
+      </aside>
+    </div>
+
+    <!-- Bag Drawer -->
+    <div id="bag-drawer" onclick="closeBagDrawer()" class="hidden fixed inset-0 z-50 justify-end bg-[#17120F]/65 backdrop-blur-xs">
+      <aside onclick="event.stopPropagation()" class="w-full max-w-md bg-[#FAF8F4] h-full border-l border-[#E3DBCD] flex flex-col justify-between shadow-2xl">
+        <div class="px-6 py-5 border-b border-[#E3DBCD] flex items-center justify-between">
+          <h2 class="font-serif text-2xl text-[#1F1916]">Shopping Bag</h2>
+          <button type="button" onclick="closeBagDrawer()" class="px-2 py-1 text-lg cursor-pointer">✕</button>
+        </div>
+        <div id="bag-body" class="flex-1 overflow-y-auto px-6 py-5"></div>
+        <div id="bag-footer" class="hidden p-6 bg-[#F3EFE7] border-t border-[#E3DBCD] space-y-4"></div>
+      </aside>
+    </div>
+
+    <!-- ClientXmate Modal -->
+    <div id="clientxmate-modal" onclick="closeClientXmateModal()" class="hidden fixed inset-0 z-50 items-center justify-center bg-[#17120F]/70 backdrop-blur-sm p-4 sm:p-6">
+      <div onclick="event.stopPropagation()" class="w-full max-w-lg bg-[#FAF8F4] border border-[#E3DBCD] p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div>
+            <p class="text-[11px] tracking-[0.18em] uppercase text-[#9E7A38] font-medium mb-1">Demo Experience by ClientXmate</p>
+            <h2 class="font-serif text-3xl text-[#1F1916]">Built for Luxury Jewellery Brands</h2>
+          </div>
+          <button type="button" onclick="closeClientXmateModal()" class="px-2 py-1 text-lg cursor-pointer">✕</button>
+        </div>
+        <p class="text-sm leading-relaxed text-[#5C524B] mb-6">
+          AURELIA is an interactive digital storefront demonstration crafted by <strong class="text-[#1F1916]">ClientXmate</strong>. Want a website like this for your jewellery business?
+        </p>
+        <form onsubmit="handleClientXmateForm(event)" class="space-y-4">
+          <input id="cx-name" type="text" required placeholder="Your Name" class="w-full px-3.5 py-2.5 bg-[#F3EFE7] border border-[#D8CEBC] text-sm" />
+          <input id="cx-email" type="email" required placeholder="Business Email" class="w-full px-3.5 py-2.5 bg-[#F3EFE7] border border-[#D8CEBC] text-sm" />
+          <p id="cx-feedback" class="hidden text-xs text-[#9E7A38]"></p>
+          <div class="flex justify-end gap-3">
+            <button type="button" onclick="closeClientXmateModal()" class="px-4 py-2.5 border border-[#D8CEBC] text-xs font-medium cursor-pointer">Close</button>
+            <button type="submit" class="px-6 py-2.5 bg-[#1F1916] text-[#FAF8F4] text-xs tracking-[0.12em] uppercase font-medium cursor-pointer">Contact ClientXmate</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const COLLECTIONS = [
+        {
+          title: 'Royal Diamonds',
+          subtitle: 'Brilliant Precision',
+          description: 'High-clarity natural brilliants set in architectural 18k champagne gold for luminous permanence.',
+          image: './src/assets/images/product_solitaire_ring_1796635585544.jpg',
+        },
+        {
+          title: 'Golden Heritage',
+          subtitle: 'Ceremonial Artistry',
+          description: 'Sculpted 22k gold filigree and heirloom silhouettes shaped by generational goldsmith techniques.',
+          image: './src/assets/images/product_heritage_necklace_1796635586245.jpg',
+        },
+        {
+          title: 'Pearl Elegance',
+          subtitle: 'Luminous Poise',
+          description: 'Hand-matched South Sea pearls suspended from delicate gold and pavé diamond clasps.',
+          image: './src/assets/images/product_pearl_earrings_1796635585913.jpg',
+        },
+        {
+          title: 'Everyday Luxury',
+          subtitle: 'Effortless Grace',
+          description: 'Refined bracelets, sleek bangles, and signature pendants conceived for daily elegance.',
+          image: './src/assets/images/product_bracelet_bangles_1796635586232.jpg',
+        },
+      ];
+
+      const PRODUCTS = [
+        {
+          id: 'diamond-solitaire-ring',
+          name: 'Diamond Solitaire Ring',
+          category: 'Rings',
+          collection: 'Royal Diamonds',
+          priceInr: 185000,
+          shortSpec: '18k Champagne Gold · 1.20 ct Solitaire',
+          description: 'A classic four-prong cathedral solitaire crafted in warm 18k champagne gold, proportioned to invite maximum light across every facet.',
+          image: './src/assets/images/product_solitaire_ring_1796635585544.jpg',
+          metal: '18k Champagne Gold (750)',
+          stones: '1.20 ct Round Brilliant Cut (Demo Spec)',
+          variants: ['10', '12', '14', '16'],
+        },
+        {
+          id: 'heritage-gold-necklace',
+          name: 'Heritage Gold Necklace',
+          category: 'Necklaces',
+          collection: 'Golden Heritage',
+          priceInr: 340000,
+          shortSpec: '22k Sculpted Gold · Hand Filigree',
+          description: 'An architectural collar inspired by royal ceremonial vaults, hand-chiseled in 22k gold with delicate granulation and warm satin polish.',
+          image: './src/assets/images/product_heritage_necklace_1796635586245.jpg',
+          metal: '22k Artisanal Yellow Gold (916)',
+          stones: 'Uncut Polki-Style Accents (Illustrative)',
+          variants: ['16 in (Standard)', '17.5 in (Relaxed)'],
+        },
+        {
+          id: 'pearl-drop-earrings',
+          name: 'Pearl Drop Earrings',
+          category: 'Earrings',
+          collection: 'Pearl Elegance',
+          priceInr: 78500,
+          shortSpec: '18k Gold · South Sea Pearls',
+          description: 'Supple, mirror-luster South Sea pearls suspended beneath intertwined 18k champagne gold ribbons set with micro-pavé brilliants.',
+          image: './src/assets/images/product_pearl_earrings_1796635585913.jpg',
+          metal: '18k Champagne Gold (750)',
+          stones: '11mm South Sea Pearls · 0.34 ct Pavé',
+          variants: ['Champagne Gold', 'Warm Yellow Gold'],
+        },
+        {
+          id: 'celestial-diamond-bracelet',
+          name: 'Celestial Diamond Bracelet',
+          category: 'Bracelets & Bangles',
+          collection: 'Royal Diamonds',
+          priceInr: 215000,
+          shortSpec: '18k White-Gold Link · 2.40 ct Line',
+          description: 'A fluid ribbon of individually articulated four-prong settings that drapes seamlessly along the wrist with quiet evening radiance.',
+          image: './src/assets/images/product_bracelet_bangles_1796635586232.jpg',
+          metal: '18k Rhodium-Toned Gold (750)',
+          stones: '2.40 ct Continuous Brilliants (Demo Spec)',
+          variants: ['6.5 in', '7.0 in', '7.5 in'],
+        },
+        {
+          id: 'classic-gold-bangles',
+          name: 'Classic Gold Bangles',
+          category: 'Bracelets & Bangles',
+          collection: 'Golden Heritage',
+          priceInr: 162000,
+          shortSpec: '22k Brushed Gold · Matched Pair',
+          description: 'A balanced duo of oval-profile bangles finished in alternating satin and mirror chamfers, engineered with concealed box clasps.',
+          image: './src/assets/images/product_bracelet_bangles_1796635586232.jpg',
+          metal: '22k Brushed Gold (916)',
+          stones: 'Solid Precious Metal',
+          variants: ['2.4 (Small)', '2.6 (Medium)', '2.8 (Large)'],
+        },
+        {
+          id: 'signature-pendant',
+          name: 'Signature Pendant',
+          category: 'Necklaces',
+          collection: 'Everyday Luxury',
+          priceInr: 94000,
+          shortSpec: '18k Champagne Gold · Pavé Cluster',
+          description: 'Our house silhouette: an organic sculptural crest in brushed champagne gold cradling a luminous mosaic of bezel- and pavé-set brilliants.',
+          image: './src/assets/images/hero_aurelia_campaign_1796635584120.jpg',
+          metal: '18k Champagne Gold (750)',
+          stones: '0.85 ct Graduated Brilliants (Demo Spec)',
+          variants: ['16 in', '18 in', '20 in'],
+        },
+      ];
+
+      let selectedCategory = 'All';
+      let selectedCollection = 'All';
+      let sortOrder = 'featured';
+      let wishlist = JSON.parse(localStorage.getItem('aurelia_html_wishlist') || '[]');
+      let bag = JSON.parse(localStorage.getItem('aurelia_html_bag') || '[]');
+
+      const formatInr = (n) =>
+        new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+
+      // Navbar scroll behavior
+      window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 40) {
+          nav.classList.remove('bg-gradient-to-b', 'from-[#17120F]/70', 'to-transparent', 'text-[#FAF8F4]');
+          nav.classList.add('bg-[#FAF8F4]/95', 'backdrop-blur-md', 'border-b', 'border-[#E3DBCD]', 'text-[#1F1916]', 'shadow-sm');
+        } else {
+          nav.classList.add('bg-gradient-to-b', 'from-[#17120F]/70', 'to-transparent', 'text-[#FAF8F4]');
+          nav.classList.remove('bg-[#FAF8F4]/95', 'backdrop-blur-md', 'border-b', 'border-[#E3DBCD]', 'text-[#1F1916]', 'shadow-sm');
+        }
+      });
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        const isHidden = menu.classList.toggle('hidden');
+        document.getElementById('bar-1').style.transform = isHidden ? '' : 'translateY(6px) rotate(45deg)';
+        document.getElementById('bar-2').style.opacity = isHidden ? '1' : '0';
+        document.getElementById('bar-3').style.transform = isHidden ? '' : 'translateY(-6px) rotate(-45deg)';
+      }
+
+      function renderCollections() {
+        document.getElementById('collections-grid').innerHTML = COLLECTIONS.map(
+          (col) => `
+          <article class="group luxury-card flex flex-col bg-[#F3EFE7] border border-[#E3DBCD] hover:border-[#C29B57]/70">
+            <button type="button" onclick="selectCollection('${col.title}')" class="relative aspect-[4/3] w-full overflow-hidden bg-[#EBE4D6] cursor-pointer">
+              <img src="${col.image}" alt="${col.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </button>
+            <div class="flex-1 p-6 flex flex-col justify-between gap-5">
+              <div>
+                <p class="text-[11px] tracking-[0.16em] uppercase text-[#9E7A38] font-medium mb-1.5">${col.subtitle}</p>
+                <h3 class="font-serif text-2xl font-medium text-[#1F1916] mb-2.5">${col.title}</h3>
+                <p class="text-sm leading-relaxed text-[#5C524B]">${col.description}</p>
+              </div>
+              <div class="pt-4 border-t border-[#E3DBCD]">
+                <button type="button" onclick="selectCollection('${col.title}')" class="text-xs tracking-[0.12em] uppercase font-medium text-[#1F1916] hover:text-[#9E7A38] cursor-pointer">
+                  Explore Collection →
+                </button>
+              </div>
+            </div>
+          </article>
+        `,
+        ).join('');
+      }
+
+      function renderFilters() {
+        const cats = ['All', 'Rings', 'Necklaces', 'Earrings', 'Bracelets & Bangles'];
+        document.getElementById('category-tabs').innerHTML = cats
+          .map(
+            (cat) => `
+            <button type="button" onclick="setCategory('${cat}')" class="px-3.5 py-2 text-xs tracking-[0.06em] font-medium cursor-pointer ${
+              selectedCategory === cat ? 'bg-[#1F1916] text-[#FAF8F4]' : 'text-[#5C524B] hover:text-[#1F1916] hover:bg-[#F3EFE7]'
+            }">${cat === 'All' ? 'All Pieces' : cat}</button>`,
+          )
+          .join('');
+
+        const cols = ['All', 'Royal Diamonds', 'Golden Heritage', 'Pearl Elegance', 'Everyday Luxury'];
+        document.getElementById('collection-tabs').innerHTML =
+          '<span class="text-[11px] tracking-[0.14em] uppercase text-[#5C524B] mr-2">Collection:</span>' +
+          cols
+            .map(
+              (col) => `
+              <button type="button" onclick="setCollection('${col}')" class="px-3 py-1.5 text-xs border cursor-pointer ${
+                selectedCollection === col ? 'border-[#C29B57] bg-[#F3EFE7] text-[#1F1916] font-medium' : 'border-transparent text-[#5C524B] hover:text-[#1F1916]'
+              }">${col === 'All' ? 'All Collections' : col}</button>`,
+            )
+            .join('');
+
+        document.getElementById('clear-filters-btn').classList.toggle(
+          'hidden',
+          selectedCategory === 'All' && selectedCollection === 'All',
+        );
+      }
+
+      function renderProducts() {
+        let items = PRODUCTS.filter(
+          (p) =>
+            (selectedCategory === 'All' || p.category === selectedCategory) &&
+            (selectedCollection === 'All' || p.collection === selectedCollection),
+        );
+        if (sortOrder === 'price-asc') items = [...items].sort((a, b) => a.priceInr - b.priceInr);
+        if (sortOrder === 'price-desc') items = [...items].sort((a, b) => b.priceInr - a.priceInr);
+
+        const grid = document.getElementById('products-grid');
+        if (!items.length) {
+          grid.innerHTML = `
+            <div class="col-span-full bg-[#FAF8F4] border border-[#E3DBCD] py-16 px-6 text-center max-w-2xl mx-auto">
+              <p class="text-xs tracking-[0.18em] uppercase text-[#9E7A38] mb-3">No Matching Pieces</p>
+              <h3 class="font-serif text-2xl text-[#1F1916] mb-3">No creations match this exact combination</h3>
+              <button type="button" onclick="resetFilters()" class="luxury-btn px-6 py-3 bg-[#1F1916] text-[#FAF8F4] text-xs uppercase tracking-widest cursor-pointer">Reset All Filters</button>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = items
+          .map((p) => {
+            const saved = wishlist.includes(p.id);
+            return `
+            <article class="group luxury-card bg-[#FAF8F4] border border-[#E3DBCD] hover:border-[#C29B57]/70 flex flex-col">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-[#EBE4D6]">
+                <button type="button" onclick="openQuickView('${p.id}')" class="w-full h-full block cursor-pointer">
+                  <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleWishlist('${p.id}')"
+                  aria-label="Toggle wishlist"
+                  class="absolute top-3.5 right-3.5 w-10 h-10 flex items-center justify-center border cursor-pointer ${
+                    saved ? 'bg-[#1F1916] border-[#1F1916] text-[#E4C78E]' : 'bg-[#FAF8F4]/92 border-[#E3DBCD] text-[#1F1916]'
+                  }"
+                >${saved ? '♥' : '♡'}</button>
+              </div>
+              <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+                <div>
+                  <div class="flex items-center gap-2 text-[11px] tracking-[0.14em] uppercase text-[#5C524B] mb-2">
+                    <span>${p.category}</span><span>·</span><span class="text-[#9E7A38]">${p.collection}</span>
+                  </div>
+                  <h3 class="font-serif text-2xl font-medium text-[#1F1916] mb-1.5">${p.name}</h3>
+                  <p class="text-[13px] text-[#5C524B] mb-3">${p.shortSpec}</p>
+                  <p class="text-base font-semibold text-[#1F1916] tabular-nums">${formatInr(p.priceInr)} <span class="ml-1 text-[11px] font-normal text-[#5C524B]">Demo Price</span></p>
+                </div>
+                <div class="pt-4 border-t border-[#E3DBCD] grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="openQuickView('${p.id}')" class="luxury-btn py-2.5 border border-[#D8CEBC] text-xs font-medium cursor-pointer">Quick View</button>
+                  <button type="button" onclick="addToBag('${p.id}')" class="luxury-btn py-2.5 bg-[#1F1916] text-[#FAF8F4] text-xs font-medium cursor-pointer">Add to Bag</button>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join('');
+      }
+
+      function setCategory(cat) { selectedCategory = cat; renderFilters(); renderProducts(); }
+      function setCollection(col) { selectedCollection = col; renderFilters(); renderProducts(); }
+      function setSortOrder(order) { sortOrder = order; renderProducts(); }
+      function resetFilters() { selectedCategory = 'All'; selectedCollection = 'All'; renderFilters(); renderProducts(); }
+      function navigateCategory(cat) { selectedCategory = cat; selectedCollection = 'All'; renderFilters(); renderProducts(); document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' }); }
+      function selectCollection(col) { selectedCollection = col; selectedCategory = 'All'; renderFilters(); renderProducts(); document.getElementById('bestsellers').scrollIntoView({ behavior: 'smooth' }); }
+
+      function updateBadges() {
+        localStorage.setItem('aurelia_html_wishlist', JSON.stringify(wishlist));
+        localStorage.setItem('aurelia_html_bag', JSON.stringify(bag));
+        const wBadge = document.getElementById('wishlist-count-badge');
+        const bBadge = document.getElementById('bag-count-badge');
+        wBadge.textContent = wishlist.length;
+        wBadge.classList.toggle('hidden', wishlist.length === 0);
+        wBadge.classList.toggle('flex', wishlist.length > 0);
+        const totalQty = bag.reduce((s, i) => s + i.qty, 0);
+        bBadge.textContent = totalQty;
+        bBadge.classList.toggle('hidden', totalQty === 0);
+        bBadge.classList.toggle('flex', totalQty > 0);
+      }
+
+      function toggleWishlist(id) {
+        wishlist = wishlist.includes(id) ? wishlist.filter((x) => x !== id) : [...wishlist, id];
+        updateBadges();
+        renderProducts();
+        renderWishlistDrawer();
+      }
+
+      function addToBag(id, variant) {
+        const product = PRODUCTS.find((p) => p.id === id);
+        if (!product) return;
+        const chosen = variant || product.variants[0];
+        const existing = bag.find((i) => i.id === id && i.variant === chosen);
+        if (existing) existing.qty += 1;
+        else bag.push({ id, variant: chosen, qty: 1 });
+        updateBadges();
+        renderBagDrawer();
+        showToast(product.name + ' added to bag');
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-text').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2600);
+      }
+
+      function openQuickView(id) {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        document.getElementById('quickview-body').innerHTML = `
+          <div class="md:col-span-6 aspect-[4/3] md:min-h-[420px] bg-[#EBE4D6]">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-[11px] tracking-[0.16em] uppercase text-[#9E7A38]">${p.collection} · ${p.category}</span>
+                <button type="button" onclick="closeQuickView()" class="text-lg cursor-pointer">✕</button>
+              </div>
+              <h2 class="font-serif text-3xl text-[#1F1916] mb-2">${p.name}</h2>
+              <p class="text-xl font-semibold text-[#1F1916] tabular-nums mb-4">${formatInr(p.priceInr)}</p>
+              <p class="text-sm text-[#5C524B] leading-relaxed mb-5">${p.description}</p>
+              <dl class="border-t border-[#E3DBCD] pt-4 space-y-2 text-xs">
+                <div class="flex justify-between"><dt class="text-[#5C524B]">Metal</dt><dd class="font-medium">${p.metal}</dd></div>
+                <div class="flex justify-between"><dt class="text-[#5C524B]">Stones</dt><dd class="font-medium">${p.stones}</dd></div>
+              </dl>
+            </div>
+            <button type="button" onclick="addToBag('${p.id}'); closeQuickView();" class="luxury-btn w-full py-3.5 bg-[#1F1916] text-[#FAF8F4] text-xs tracking-[0.14em] uppercase font-medium cursor-pointer">Add to Bag</button>
+          </div>`;
+        const modal = document.getElementById('quickview-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeQuickView() {
+        const modal = document.getElementById('quickview-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openSearchModal() {
+        const modal = document.getElementById('search-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        renderSearchResults(document.getElementById('search-input').value);
+        document.getElementById('search-input').focus();
+      }
+      function closeSearchModal() {
+        const modal = document.getElementById('search-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      function renderSearchResults(q) {
+        const term = (q || '').trim().toLowerCase();
+        const matches = PRODUCTS.filter(
+          (p) => !term || p.name.toLowerCase().includes(term) || p.collection.toLowerCase().includes(term) || p.category.toLowerCase().includes(term),
+        );
+        document.getElementById('search-results').innerHTML = matches.length
+          ? matches
+              .map(
+                (p) => `
+                <div class="py-4 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider text-[#9E7A38]">${p.collection}</p>
+                    <p class="font-serif text-xl">${p.name}</p>
+                    <p class="text-sm tabular-nums">${formatInr(p.priceInr)}</p>
+                  </div>
+                  <button type="button" onclick="addToBag('${p.id}')" class="px-4 py-2 bg-[#1F1916] text-[#FAF8F4] text-xs cursor-pointer">Add to Bag</button>
+                </div>`,
+              )
+              .join('')
+          : '<p class="py-8 text-center text-sm text-[#5C524B]">No matching jewellery found.</p>';
+      }
+
+      function openWishlistDrawer() {
+        renderWishlistDrawer();
+        const el = document.getElementById('wishlist-drawer');
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function closeWishlistDrawer() {
+        const el = document.getElementById('wishlist-drawer');
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+      function renderWishlistDrawer() {
+        const saved = PRODUCTS.filter((p) => wishlist.includes(p.id));
+        document.getElementById('wishlist-body').innerHTML = saved.length
+          ? saved
+              .map(
+                (p) => `
+                <div class="py-4 border-b border-[#E3DBCD] flex justify-between items-center gap-4">
+                  <div>
+                    <h3 class="font-serif text-lg">${p.name}</h3>
+                    <p class="text-sm tabular-nums">${formatInr(p.priceInr)}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="addToBag('${p.id}')" class="px-3 py-1.5 bg-[#1F1916] text-[#FAF8F4] text-xs cursor-pointer">Move to Bag</button>
+                    <button type="button" onclick="toggleWishlist('${p.id}')" class="text-xs text-[#8C2D2D] cursor-pointer">Remove</button>
+                  </div>
+                </div>`,
+              )
+              .join('')
+          : '<p class="py-16 text-center text-sm text-[#5C524B]">No saved creations yet.</p>';
+      }
+
+      function openBagDrawer() {
+        renderBagDrawer();
+        const el = document.getElementById('bag-drawer');
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function closeBagDrawer() {
+        const el = document.getElementById('bag-drawer');
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+      function updateBagQty(idx, delta) {
+        bag[idx].qty += delta;
+        if (bag[idx].qty <= 0) bag.splice(idx, 1);
+        updateBadges();
+        renderBagDrawer();
+      }
+      function renderBagDrawer() {
+        const body = document.getElementById('bag-body');
+        const footer = document.getElementById('bag-footer');
+        if (!bag.length) {
+          body.innerHTML = '<p class="py-16 text-center text-sm text-[#5C524B]">Your bag is empty.</p>';
+          footer.classList.add('hidden');
+          return;
+        }
+        let subtotal = 0;
+        body.innerHTML = bag
+          .map((item, idx) => {
+            const p = PRODUCTS.find((x) => x.id === item.id);
+            if (!p) return '';
+            subtotal += p.priceInr * item.qty;
+            return `
+              <div class="py-4 border-b border-[#E3DBCD] flex justify-between items-center gap-4">
+                <div>
+                  <h3 class="font-serif text-lg">${p.name}</h3>
+                  <p class="text-xs text-[#5C524B]">Option: ${item.variant}</p>
+                  <div class="mt-2 inline-flex items-center border border-[#D8CEBC]">
+                    <button type="button" onclick="updateBagQty(${idx}, -1)" class="w-7 h-7 cursor-pointer">−</button>
+                    <span class="w-7 text-center text-xs tabular-nums">${item.qty}</span>
+                    <button type="button" onclick="updateBagQty(${idx}, 1)" class="w-7 h-7 cursor-pointer">+</button>
+                  </div>
+                </div>
+                <p class="text-sm font-semibold tabular-nums">${formatInr(p.priceInr * item.qty)}</p>
+              </div>`;
+          })
+          .join('');
+        footer.classList.remove('hidden');
+        footer.innerHTML = `
+          <div class="flex justify-between text-sm"><span>Illustrative Subtotal</span><strong class="tabular-nums">${formatInr(subtotal)}</strong></div>
+          <p class="text-xs text-[#5C524B] bg-[#FAF8F4] border border-[#E3DBCD] p-3"><strong>Demonstration Mode:</strong> AURELIA is a fictional storefront showcase by ClientXmate. Payment checkout is disabled.</p>
+          <button type="button" onclick="closeBagDrawer()" class="w-full py-3 bg-[#1F1916] text-[#FAF8F4] text-xs uppercase tracking-widest cursor-pointer">Continue Exploring</button>`;
+      }
+
+      function handleNewsletter(e) {
+        e.preventDefault();
+        const email = document.getElementById('newsletter-email').value.trim();
+        const fb = document.getElementById('newsletter-feedback');
+        fb.classList.remove('hidden');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          fb.className = 'mt-3 text-xs text-[#8C2D2D]';
+          fb.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        fb.className = 'mt-3 text-xs text-[#9E7A38]';
+        fb.textContent = 'Subscribed in demo mode for ' + email + '.';
+        document.getElementById('newsletter-email').value = '';
+      }
+
+      function openClientXmateModal() {
+        const el = document.getElementById('clientxmate-modal');
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      function closeClientXmateModal() {
+        const el = document.getElementById('clientxmate-modal');
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+      function handleClientXmateForm(e) {
+        e.preventDefault();
+        const fb = document.getElementById('cx-feedback');
+        fb.classList.remove('hidden');
+        fb.textContent = 'Demo inquiry preview recorded for ClientXmate.';
+      }
+
+      // IntersectionObserver Scroll Reveals
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Initialize UI
+      renderCollections();
+      renderFilters();
+      renderProducts();
+      updateBadges();
+    </script>
+  </body>
+</html>
